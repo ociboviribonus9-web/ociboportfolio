@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enzor · CS portfolio (2025–2027)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f3f5f9;
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 30px 60px -12px rgba(0,20,30,0.25);
+            padding: 2.2rem 2rem;
+        }
+
+        /* header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 1rem;
+        }
+
+        .title h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            background: linear-gradient(145deg, #1e3c72, #2a5298);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title p {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-top: 0.25rem;
+        }
+
+        .print-btn {
+            background: #ff758c;
+            border: none;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(0,30,60,0.25);
+            transition: 0.2s;
+            border: 1px solid #334155;
+        }
+
+        .print-btn:hover {
+            background: #ff4b7c;
+            transform: scale(1.05);
+        }
+
+        .print-btn i {
+            font-size: 1.2rem;
+        }
+
+        /* semester grid */
+        .semesters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.8rem;
+            margin: 2.5rem 0 1rem;
+        }
+
+        .semester-card {
+            background: #3a3a50;
+            border-radius: 1.8rem;
+            padding: 1.4rem 1.2rem 1.2rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08), 0 2px 4px rgba(0,20,30,0.05);
+            border: 1px solid #e9eef3;
+            transition: all 0.3s;
+        }
+
+        .semester-card:hover {
+			transform:translateY(-6px);
+            border-color: #ff758c;
+            background: #434360;
+        }
+
+        .semester-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .semester-head h3 {
+            font-size: 1.45rem;
+            font-weight: 600;
+            background: #d9e2ef;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+            color: #0b2a4a;
+        }
+
+        .semester-dates {
+            font-weight: 500;
+            color: #7c3aed;
+            background: #f3e8ff;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* units table */
+        .units-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: white;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            margin: 0.8rem 0 0.6rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .units-table th {
+            background: #e6edf6;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 0.5rem 0.3rem;
+            color: #1e405e;
+        }
+
+        .units-table td {
+            padding: 0.5rem 0.3rem;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        .units-table input, .units-table select {
+            width: 100%;
+            border: 1px solid #cfddee;
+            border-radius: 10px;
+            padding: 0.3rem 0.5rem;
+            font-size: 0.85rem;
+            background: white;
+            transition: 0.1s;
+        }
+
+        .units-table input:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 2px #bfdbfe;
+        }
+
+        .grade-badge {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            font-weight: 600;
+            padding: 0.15rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        /* image upload area */
+        .upload-area {
+            margin-top: 0.7rem;
+            border-top: 1px dashed #b9cbdf;
+            padding-top: 0.8rem;
+        }
+
+        .upload-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #2c3e5c;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .image-previews {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .img-preview-box {
+            position: relative;
+            width: 70px;
+            height: 70px;
+            border-radius: 14px;
+            border: 2px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+            background: #f1f5f9;
+        }
+
+        .img-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .img-preview-box .remove-img {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: rgba(220,38,38,0.8);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            line-height: 18px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .file-input-btn {
+            background: #eef2f6;
+            border: 1px solid #bacfe2;
+            border-radius: 40px;
+            padding: 0.35rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #1f3a57;
+            cursor: pointer;
+            display: inline-block;
+            transition: 0.1s;
+        }
+
+        .file-input-btn:hover {
+            background: #d9e3ef;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        /* utility */
+        .add-row {
+            background: none;
+            border: 1px dashed #90a8c3;
+            color: #254e77;
+            border-radius: 30px;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.3rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .add-row:hover {
+            background: #e1eaf3;
+            border: 1px solid #3f6ca0;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #ff9bb3;
+            margin-top: 2.5rem;
+            border-top: 1px solid #565676;
+            padding-top: 1rem;
+        }
+
+        /* print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0.3in;
+            }
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 0.5rem;
+            }
+            .print-btn {
+                display: none;
+            }
+            .semester-card {
+                break-inside: avoid;
+                background: white;
+                border: 1px solid #aaa;
+                box-shadow: none;
+                margin-bottom: 1rem;
+            }
+            .file-input-btn, .add-row, .remove-img {
+                display: none !important;
+            }
+            .upload-area {
+                border-top: 1px solid #333;
+            }
+            .img-preview-box {
+                border: 1px solid #222;
+                background: #eee;
+            }
+            .units-table input {
+                border: none;
+                background: transparent;
+                font-weight: 500;
+            }
+            .semester-dates {
+                background: none;
+                color: black;
+                font-weight: normal;
+            }
+        }
+    </style>
+    <!-- font-awesome icons (optional but nice) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+<div class="container" id="portfolioContainer">
+    <div class="header">
+        <div class="title">
+            <h1>📘 Enzor · CS Portfolio</h1>
+            <p><i class="fa-regular fa-calendar"></i> study period: 2025 – 2027 · six semesters · <strong>at least 5 units each</strong></p>
+        </div>
+        <button class="print-btn" id="printButton"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
+    </div>
+
+    <div id="semestersContainer" class="semesters-grid">
+        <!-- Semesters will be generated here by javascript -->
+    </div>
+
+    <div class="footer-note">
+        <i class="fa-regular fa-pen-to-square"></i> Enzor · computer science · exam papers as images
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Enzor's portfolio – 6 semesters from 2025 to 2027
+        const semesterNames = [
+            "Semester 1 · 2025",   // Mar – Aug 2025 (example)
+            "Semester 2 · 2025/26",
+            "Semester 3 · 2026",
+            "Semester 4 · 2026/27",
+            "Semester 5 · 2027",
+            "Semester 6 · 2027"
+        ];
+
+        // Store image data for each unit (per semester, per unit index, array of image urls)
+        const imageStore = [];
+
+        // We'll keep a reference to the container
+        const container = document.getElementById('semestersContainer');
+
+        // Define createUnitRow as a top-level function inside the closure
+        function createUnitRow(semIdx, rowIdx) {
+            const tr = document.createElement('tr');
+
+            // ensure image store for semester and row
+            if (!imageStore[semIdx]) imageStore[semIdx] = [];
+            if (!imageStore[semIdx][rowIdx]) imageStore[semIdx][rowIdx] = [];
+
+            // unit code
+            const tdCode = document.createElement('td');
+            const codeInput = document.createElement('input');
+            codeInput.type = 'text';
+            codeInput.placeholder = 'e.g., CS210';
+            codeInput.className = `unit-code-${semIdx}-${rowIdx}`;
+            tdCode.appendChild(codeInput);
+
+            // unit name
+            const tdName = document.createElement('td');
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.placeholder = 'e.g., Data Structures';
+            nameInput.className = `unit-name-${semIdx}-${rowIdx}`;
+            tdName.appendChild(nameInput);
+
+            // result / grade
+            const tdGrade = document.createElement('td');
+            const gradeSelect = document.createElement('select');
+            gradeSelect.className = `unit-grade-${semIdx}-${rowIdx}`;
+            const grades = ['A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'P', 'F', '78%', '85%', '92%', '--'];
+            grades.forEach(g => {
+                const opt = document.createElement('option');
+                opt.value = g;
+                opt.textContent = g;
+                gradeSelect.appendChild(opt);
+            });
+            tdGrade.appendChild(gradeSelect);
+
+            // images cell (exam papers)
+            const tdImg = document.createElement('td');
+            tdImg.style.minWidth = '95px';
+            tdImg.style.verticalAlign = 'middle';
+
+            const previewDiv = document.createElement('div');
+            previewDiv.className = 'image-previews';
+            previewDiv.id = `preview-${semIdx}-${rowIdx}`;
+            previewDiv.style.display = 'flex';
+            previewDiv.style.flexWrap = 'wrap';
+            previewDiv.style.gap = '4px';
+
+            // populate existing images from store
+            const storedImages = imageStore[semIdx][rowIdx] || [];
+            storedImages.forEach(imgSrc => {
+                addThumbToPreview(previewDiv, imgSrc, semIdx, rowIdx);
+            });
+
+            const uploadLabel = document.createElement('label');
+            uploadLabel.className = 'file-input-btn';
+            uploadLabel.innerHTML = '<i class="fa-regular fa-camera"></i> add';
+            uploadLabel.style.fontSize = '0.7rem';
+            uploadLabel.style.padding = '0.2rem 0.6rem';
+
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = 'image/*';
+            fileInput.multiple = true;
+            fileInput.style.display = 'none';
+            fileInput.addEventListener('change', function(e) {
+                const files = Array.from(e.target.files);
+                files.forEach(file => {
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = function(ev) {
+                            const dataUrl = ev.target.result;
+                            // store to imageStore
+                            if (!imageStore[semIdx][rowIdx]) imageStore[semIdx][rowIdx] = [];
+                            imageStore[semIdx][rowIdx].push(dataUrl);
+                            // add thumbnail to previewDiv
+                            addThumbToPreview(previewDiv, dataUrl, semIdx, rowIdx);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+                // clear input to allow re-upload of same files later
+                fileInput.value = '';
+            });
+
+            tdImg.appendChild(previewDiv);
+            tdImg.appendChild(uploadLabel);
+            tdImg.appendChild(fileInput);
+
+            tr.appendChild(tdCode);
+            tr.appendChild(tdName);
+            tr.appendChild(tdGrade);
+            tr.appendChild(tdImg);
+
+            return tr;
+        }
+
+        // helper to add a thumbnail with remove button
+        function addThumbToPreview(container, src, semIdx, rowIdx) {
+            const box = document.createElement('div');
+            box.className = 'img-preview-box';
+            const img = document.createElement('img');
+            img.src = src;
+            box.appendChild(img);
+            const remover = document.createElement('span');
+            remover.className = 'remove-img';
+            remover.innerHTML = '&times;';
+            remover.addEventListener('click', (e) => {
+                e.stopPropagation();
+                // remove from store
+                const idx = imageStore[semIdx][rowIdx].indexOf(src);
+                if (idx !== -1) imageStore[semIdx][rowIdx].splice(idx, 1);
+                // remove from dom
+                box.remove();
+            });
+            box.appendChild(remover);
+            container.appendChild(box);
+        }
+
+        // render one semester card with index
+        function renderSemesterCard(semIdx) {
+            // make sure imageStore has an array for this semester
+            if (!imageStore[semIdx]) imageStore[semIdx] = [];
+
+            const card = document.createElement('div');
+            card.className = 'semester-card';
+            card.dataset.semester = semIdx;
+
+            // rebuild card from scratch with new approach
+            const header2 = document.createElement('div');
+            header2.className = 'semester-head';
+            header2.innerHTML = `
+                <h3>📌 ${semesterNames[semIdx]}</h3>
+                <span class="semester-dates">${semIdx < 2 ? '2025' : (semIdx < 4 ? '2026' : '2027')}</span>
+            `;
+            card.appendChild(header2);
+
+            const table2 = document.createElement('table');
+            table2.className = 'units-table';
+            const thead2 = document.createElement('thead');
+            thead2.innerHTML = '<tr><th>Unit code</th><th>Unit name</th><th>Result</th><th style="width:110px;">Exam papers (images)</th></tr>';
+            table2.appendChild(thead2);
+
+            const tbody2 = document.createElement('tbody');
+            tbody2.id = `tbody-${semIdx}`;
+            for (let r = 0; r < 5; r++) {
+                tbody2.appendChild(createUnitRow(semIdx, r));
+            }
+            table2.appendChild(tbody2);
+            card.appendChild(table2);
+
+            const addBtn2 = document.createElement('button');
+            addBtn2.className = 'add-row';
+            addBtn2.innerHTML = '<i class="fa-regular fa-plus"></i> add another unit';
+            addBtn2.addEventListener('click', () => {
+                const tbody = document.getElementById(`tbody-${semIdx}`);
+                if (tbody) {
+                    const newIndex = tbody.children.length;
+                    const row = createUnitRow(semIdx, newIndex);
+                    tbody.appendChild(row);
+                }
+            });
+            card.appendChild(addBtn2);
+
+            container.appendChild(card);
+        }
+
+        // initialize all semesters
+        function renderAllSemesters() {
+            container.innerHTML = ''; 
+            for (let s = 0; s < 6; s++) {
+                renderSemesterCard(s);
+            }
+        }
+
+        renderAllSemesters();
+
+        // print functionality
+        document.getElementById('printButton').addEventListener('click', function() {
+            window.print();
+        });
+
+        // minor: ensure imageStore is global enough
+        window.imageStore = imageStore; // (debug)
+    })();
+</script>
+<!-- additional style for consistent thumbnails -->
+<style>
+    .img-preview-box {
+        background: #f8fafc;
+        border: 1px solid #b9d0e5;
+    }
+    .units-table td {
+        vertical-align: middle;
+    }
+    .units-table td:last-child {
+        background: #fafdff;
+    }
+    .remove-img:hover {
+        background: rgba(200,0,0,0.9);
+    }
+    /* print keep images */
+    @media print {
+        .img-preview-box {
+            border: 1px solid black;
+            background: white;
+        }
+        .file-input-btn, .add-row, .remove-img {
+            display: none;
+        }
+        .units-table input, .units-table select {
+            border: none;
+            -webkit-appearance: none;
+            background: transparent;
+            font-weight: 500;
+        }
+    }
+</style>
+</body>
+</html>
